@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanant Lin Latt | Digital Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --dark: #172033;
+  --muted: #6b7280;
+  --primary: #5365df;
+  --primary-light: #edf0ff;
+  --border: #e7e9f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: .9rem;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding: 100px 0 85px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 620px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  transition: .25s;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.hero-card {
+  background: #172033;
+  color: white;
+  border-radius: 25px;
+  padding: 35px;
+}
+
+.hero-card small {
+  color: #aebaff;
+  letter-spacing: 2px;
+}
+
+.hero-card h2 {
+  font-size: 1.7rem;
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: .8rem;
+  color: #e2e7f4;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 2.4rem;
+  letter-spacing: -1px;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.about-card p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* PROJECTS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card ul {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.card li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.skill-tags span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #f1f3f8;
+  color: #505b75;
+  font-size: .8rem;
+}
+
+/* YOUTUBE LAB */
+
+.youtube-box {
+  background: var(--primary-light);
+  border: 1px solid #dfe3ff;
+  border-radius: 25px;
+  padding: 35px;
+}
+
+.youtube-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.youtube-box h3 {
+  margin-bottom: 15px;
+}
+
+.youtube-box p,
+.youtube-box li {
+  color: #56617a;
+}
+
+.youtube-box ul {
+  padding-left: 20px;
+}
+
+.youtube-box li {
+  margin-bottom: 10px;
+}
+
+.case-card {
+  margin-top: 20px;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  display: grid;
+  gap: 18px;
+}
+
+.experience-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+}
+
+.experience-label {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.experience-item p {
+  color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* CERTIFICATES */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.cert {
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.cert p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background: #172033;
+  color: white;
+  padding: 45px;
+  border-radius: 28px;
+}
+
+.contact-box p {
+  color: #c3cadd;
+  margin-top: 12px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.contact-links a {
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 10px 18px;
+  border-radius: 25px;
+  transition: .2s;
+}
+
+.contact-links a:hover {
+  background: var(--primary);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+  .hero-grid,
+  .project-grid,
+  .youtube-grid,
+  .skills-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 5%;
+    width: 90%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    flex-direction: column;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .experience-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="container">
+
+<a href="#home" class="logo">YANANT<span>.</span></a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#youtube">YouTube Lab</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+<div class="eyebrow">Digital · Technology · Creative</div>
+
+<h1>
+Curious by nature.<br>
+<span>Always experimenting.</span>
+</h1>
+
+<p>
+Hi, I'm Yanant Lin Latt — a Computer Science learner interested in digital content, AI, technology, online products, and the ideas that make people click, watch, and engage.
+</p>
+
+<div class="buttons">
+<a href="#projects" class="btn btn-primary">Explore my work ↗</a>
+<a href="#contact" class="btn">Get in touch</a>
+</div>
+</div>
+
+<div class="hero-card">
+<small>MY CURRENT CURIOSITIES</small>
+
+<h2>
+How do ideas become content people can't ignore?
+</h2>
+
+<div class="tags">
+<span class="tag">YouTube</span>
+<span class="tag">AI Tools</span>
+<span class="tag">SEO</span>
+<span class="tag">Content Strategy</span>
+<span class="tag">Data</span>
+<span class="tag">Digital Products</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">A little about me</div>
+<h2>Learning across disciplines.</h2>
+</div>
+
+<div class="card about-card">
+
+<p>
+With a background in Computer Science, I've explored web development, digital marketing, customer service, AI training projects, and technical support.
+</p>
+
+<p>
+I enjoy learning independently, figuring out unfamiliar tools, and turning instructions or ideas into practical outcomes.
+</p>
+
+<p>
+I'm especially interested in digital media and the process behind growing content: understanding audiences, researching ideas, testing packaging, learning from performance, and improving through iteration.
+</p>
+
+<p>
+Rather than limiting myself to one field, I'm building a foundation across technology, creative work, and digital operations.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Selected work</div>
+<h2>Projects & explorations.</h2>
+<p>A mix of technical projects, digital workflows, and creative exploration.</p>
+</div>
+
+<div class="project-grid">
+
+<div class="card">
+<div class="project-icon">🎙️</div>
+<h3>AI Voice Data Project</h3>
+<p>Beatpulse & NanoLabs</p>
+
+<ul>
+<li>Recorded and submitted over 1,000 lines of voice data.</li>
+<li>Followed structured instructions and quality guidelines.</li>
+<li>Maintained consistency across repetitive tasks and online submissions.</li>
+<li>Worked with digital platforms and structured workflows.</li>
+</ul>
+
+<div class="skill-tags">
+<span>AI Training</span>
+<span>Data Quality</span>
+<span>Accuracy</span>
+</div>
+</div>
+
+<div class="card">
+<div class="project-icon">📣</div>
+<h3>Digital Marketing & Online Operations</h3>
+<p>Experience in digital communication and support tasks.</p>
+
+<ul>
+<li>Handled online inquiries and customer communication.</li>
+<li>Supported digital marketing and administrative workflows.</li>
+<li>Adapted to online tools and changing task requirements.</li>
+</ul>
+
+<div class="skill-tags">
+<span>Communication</span>
+<span>Coordination</span>
+<span>Operations</span>
+</div>
+</div>
+
+<div class="card">
+<div class="project-icon">💻</div>
+<h3>Web Development Projects</h3>
+<p>Building practical web interfaces and applications.</p>
+
+<ul>
+<li>Worked with HTML, CSS, JavaScript, PHP and Laravel.</li>
+<li>Explored React.js and Vue.js.</li>
+<li>Developed academic and personal projects using web technologies.</li>
+</ul>
+
+<div class="skill-tags">
+<span>Web Development</span>
+<span>Frontend</span>
+<span>Backend</span>
+</div>
+</div>
+
+<div class="card">
+<div class="project-icon">🎨</div>
+<h3>UI/UX Design Exploration</h3>
+<p>Interface concepts and design practice.</p>
+
+<ul>
+<li>Explored layout, visual hierarchy, and user flows.</li>
+<li>Used Figma to develop interface concepts.</li>
+<li>Practiced designing clear and usable digital experiences.</li>
+</ul>
+
+<div class="skill-tags">
+<span>Figma</span>
+<span>UI/UX</span>
+<span>Design</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- YOUTUBE LAB -->
+
+<section id="youtube">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Personal learning lab</div>
+<h2>YouTube & packaging analysis.</h2>
+<p>A space for observations, hypotheses, and experiments about what makes content compelling.</p>
+</div>
+
+<div class="youtube-box">
+
+<div class="youtube-grid">
+
+<div>
+<h3>Video Packaging Breakdown</h3>
+
+<p>
+Choose a video with a clear promise, memorable thumbnail, and compelling title.
+</p>
+
+<br>
+
+<p><strong>My question:</strong> What makes someone stop scrolling and decide to watch?</p>
+
+<br>
+
+<p><strong>What I observe:</strong></p>
+
+<ul>
+<li>Title and its curiosity factor</li>
+<li>Thumbnail and visual clarity</li>
+<li>Concept and promise</li>
+<li>Target audience</li>
+<li>How title and thumbnail complement each other</li>
+</ul>
+</div>
+
+<div>
+<h3>Ideas I'd Test</h3>
+
+<ul>
+<li>Does a more specific title make the premise easier to understand?</li>
+<li>Which thumbnail element attracts attention first?</li>
+<li>Can the idea be communicated in a few seconds?</li>
+<li>What alternative title or thumbnail could I test?</li>
+<li>What metrics would help me evaluate the result?</li>
+</ul>
+
+<br>
+
+<p>
+I want to understand how creative decisions, audience behavior, and data work together to improve content.
+</p>
+
+</div>
+</div>
+</div>
+
+<div class="project-grid case-card">
+
+<div class="card">
+<div class="project-icon">🔍</div>
+<h3>Case Study 01 — Packaging</h3>
+
+<p>
+Choose a YouTube video and examine its title, thumbnail, target audience, and concept. Propose two alternative title ideas and explain your reasoning.
+</p>
+</div>
+
+<div class="card">
+<div class="project-icon">📈</div>
+<h3>Case Study 02 — Experiment</h3>
+
+<p>
+Choose a content topic, research audience intent, brainstorm packaging options, and outline the metrics you would use to evaluate the test.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Experience</div>
+<h2>What I've explored.</h2>
+</div>
+
+<div class="experience">
+
+<div class="experience-item">
+<div class="experience-label">AI Project Work</div>
+<div>
+<h3>AI Training Project — Beatpulse & NanoLabs</h3>
+<p>
+Voice data recording, instruction compliance, online submissions, consistency, and quality-focused task completion.
+</p>
+</div>
+</div>
+
+<div class="experience-item">
+<div class="experience-label">Digital & Operations</div>
+<div>
+<h3>Digital Marketing / Customer Service</h3>
+<p>
+Online communication, inquiry handling, administrative support, and exposure to digital workflows.
+</p>
+</div>
+</div>
+
+<div class="experience-item">
+<div class="experience-label">Technical Learning</div>
+<div>
+<h3>Web Development & IT Support</h3>
+<p>
+Web technologies, application projects, technical troubleshooting, operating systems, networking, and security fundamentals.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">My toolkit</div>
+<h2>Skills & tools.</h2>
+</div>
+
+<div class="skills-grid">
+
+<div class="card">
+<h3>Digital & Content</h3>
+<div class="skill-tags">
+<span>Digital Marketing</span>
+<span>Content Research</span>
+<span>SEO Fundamentals</span>
+<span>AI Tools</span>
+<span>Online Platforms</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Technical</h3>
+<div class="skill-tags">
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>PHP</span>
+<span>Laravel</span>
+<span>Vue.js</span>
+<span>React.js</span>
+<span>MySQL</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Operations</h3>
+<div class="skill-tags">
+<span>Data Entry</span>
+<span>Documentation</span>
+<span>Customer Service</span>
+<span>Task Coordination</span>
+<span>Attention to Detail</span>
+</div>
+</div>
+
+<div class="card">
+<h3>Design & Support</h3>
+<div class="skill-tags">
+<span>Figma</span>
+<span>UI/UX</span>
+<span>Troubleshooting</span>
+<span>Networking Basics</span>
+<span>System Support</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Education</div>
+<h2>Learning & certifications.</h2>
+</div>
+
+<div class="cert-grid">
+
+<div class="cert">
+<h3>NCC Education Level 5 Diploma in Computing</h3>
+<p>Computer Science</p>
+</div>
+
+<div class="cert">
+<h3>Google IT Support Professional Certificate</h3>
+<p>Troubleshooting, networking, OS, system administration, and security.</p>
+</div>
+
+<div class="cert">
+<h3>Meta Front-End Developer Certificate</h3>
+<p>Front-end development.</p>
+</div>
+
+<div class="cert">
+<h3>PHP with Laravel — CodeLab</h3>
+<p>Web development.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<div class="contact-box">
+
+<div class="eyebrow" style="color:#aebaff">Let's connect</div>
+
+<h2 style="font-size:2.5rem;margin-top:15px;">
+Open to learning, building & new opportunities.
+</h2>
+
+<p>
+I'm interested in opportunities across digital media, content, technology, AI, and online operations.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:shairudiaz@gmail.com">Email me ↗</a>
+
+<a href="https://www.linkedin.com/in/shairu-diaz-054890398"  target="_blank">
+LinkedIn ↗
+</a>
+
+<a href="https://github.com/Charlotte-Anderson20" target="_blank">
+GitHub ↗
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>© <span id="year"></span> Yanant Lin Latt · Built with curiosity.</p>
+</footer>
+
+<script>
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+  navLinks.classList.toggle("show");
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("show");
+  });
+});
+
+</script>
+
+</body>
+</html>
